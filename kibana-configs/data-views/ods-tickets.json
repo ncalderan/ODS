@@ -1,0 +1,12 @@
+{
+  "id": "ods-tickets-dataview",
+  "name": "ODS Tickets",
+  "title": "ods-tickets",
+  "timeFieldName": "created_date",
+  "sourceFilters": [],
+  "fieldFormats": {},
+  "runtimeFieldMap": {},
+  "fieldAttrs": {},
+  "allowNoIndex": false,
+  "namespaces": ["default"]
+}

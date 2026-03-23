@@ -1,0 +1,235 @@
+{
+  "id": "tickets-analytics-dashboard",
+  "data": {
+    "title": "IT Service Tickets - Analytics Dashboard",
+    "description": "Operational analytics for IT service ticketing system",
+    "panels": [
+      {
+        "type": "DASHBOARD_MARKDOWN",
+        "uid": "header",
+        "grid": { "x": 0, "y": 0, "w": 48, "h": 3 },
+        "config": {
+          "content": "# IT Service Tickets Analytics\n\nReal-time operational insights from the ticketing system"
+        }
+      },
+      {
+        "type": "lens",
+        "uid": "total-tickets",
+        "grid": { "x": 0, "y": 3, "w": 12, "h": 6 },
+        "config": {
+          "attributes": {
+            "title": "Total Tickets",
+            "type": "metric",
+            "dataset": {
+              "type": "dataView",
+              "id": "ods-tickets-dataview"
+            },
+            "metric": {
+              "operation": "count",
+              "label": "Total Tickets"
+            }
+          }
+        }
+      },
+      {
+        "type": "lens",
+        "uid": "open-tickets",
+        "grid": { "x": 12, "y": 3, "w": 12, "h": 6 },
+        "config": {
+          "attributes": {
+            "title": "Open Tickets",
+            "type": "metric",
+            "dataset": {
+              "type": "dataView",
+              "id": "ods-tickets-dataview"
+            },
+            "metric": {
+              "operation": "count",
+              "label": "Open",
+              "filter": {
+                "query": "status: open"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "lens",
+        "uid": "avg-resolution",
+        "grid": { "x": 24, "y": 3, "w": 12, "h": 6 },
+        "config": {
+          "attributes": {
+            "title": "Avg Resolution Time",
+            "type": "metric",
+            "dataset": {
+              "type": "dataView",
+              "id": "ods-tickets-dataview"
+            },
+            "metric": {
+              "operation": "average",
+              "field": "resolution_time_minutes",
+              "label": "Minutes"
+            }
+          }
+        }
+      },
+      {
+        "type": "lens",
+        "uid": "sla-breaches",
+        "grid": { "x": 36, "y": 3, "w": 12, "h": 6 },
+        "config": {
+          "attributes": {
+            "title": "SLA Breaches",
+            "type": "metric",
+            "dataset": {
+              "type": "dataView",
+              "id": "ods-tickets-dataview"
+            },
+            "metric": {
+              "operation": "count",
+              "label": "Breaches",
+              "filter": {
+                "query": "sla_breach: true"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "lens",
+        "uid": "tickets-over-time",
+        "grid": { "x": 0, "y": 9, "w": 32, "h": 12 },
+        "config": {
+          "attributes": {
+            "title": "Tickets Over Time",
+            "type": "xy",
+            "axis": {
+              "x": { "title": { "visible": false } },
+              "left": { "title": { "visible": false } }
+            },
+            "layers": [
+              {
+                "type": "area",
+                "dataset": {
+                  "type": "dataView",
+                  "id": "ods-tickets-dataview"
+                },
+                "x": {
+                  "operation": "date_histogram",
+                  "field": "created_date",
+                  "params": {
+                    "interval": "1d"
+                  }
+                },
+                "y": [
+                  { "operation": "count" }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "lens",
+        "uid": "tickets-by-category",
+        "grid": { "x": 32, "y": 9, "w": 16, "h": 12 },
+        "config": {
+          "attributes": {
+            "title": "Tickets by Category",
+            "type": "xy",
+            "axis": {
+              "x": { "title": { "visible": false } },
+              "left": { "title": { "visible": false } }
+            },
+            "layers": [
+              {
+                "type": "bar_horizontal",
+                "dataset": {
+                  "type": "dataView",
+                  "id": "ods-tickets-dataview"
+                },
+                "x": {
+                  "operation": "terms",
+                  "field": "category",
+                  "size": 10
+                },
+                "y": [
+                  { "operation": "count" }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "lens",
+        "uid": "tickets-by-status",
+        "grid": { "x": 0, "y": 21, "w": 24, "h": 10 },
+        "config": {
+          "attributes": {
+            "title": "Tickets by Status",
+            "type": "xy",
+            "axis": {
+              "x": { "title": { "visible": false } },
+              "left": { "title": { "visible": false } }
+            },
+            "layers": [
+              {
+                "type": "bar_horizontal",
+                "dataset": {
+                  "type": "dataView",
+                  "id": "ods-tickets-dataview"
+                },
+                "x": {
+                  "operation": "terms",
+                  "field": "status",
+                  "size": 10
+                },
+                "y": [
+                  { "operation": "count" }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "lens",
+        "uid": "tickets-by-department",
+        "grid": { "x": 24, "y": 21, "w": 24, "h": 10 },
+        "config": {
+          "attributes": {
+            "title": "Tickets by Department",
+            "type": "xy",
+            "axis": {
+              "x": { "title": { "visible": false } },
+              "left": { "title": { "visible": false } }
+            },
+            "layers": [
+              {
+                "type": "bar_horizontal",
+                "dataset": {
+                  "type": "dataView",
+                  "id": "ods-tickets-dataview"
+                },
+                "x": {
+                  "operation": "terms",
+                  "field": "requester.department",
+                  "size": 10
+                },
+                "y": [
+                  { "operation": "count" }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "time_range": {
+      "from": "now-30d",
+      "to": "now"
+    }
+  },
+  "spaces": ["default"]
+}

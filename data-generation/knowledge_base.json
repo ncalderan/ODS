@@ -1,0 +1,156 @@
+[
+  {
+    "id": "password_reset",
+    "category": "access",
+    "subcategory": "password_reset",
+    "questions": [
+      "How do I reset my password?",
+      "I forgot my password",
+      "Password reset",
+      "I can't log in",
+      "Account locked"
+    ],
+    "answer": "To reset your New York State password:\n\n1. Go to the New York State password reset portal: https://password.ny.gov/reset\n2. Enter your New York State employee ID or email address (ending in @ny.gov)\n3. Follow the verification steps (email or phone)\n4. Create a new password following New York State requirements:\n   - At least 12 characters\n   - Mix of uppercase, lowercase, numbers, and special characters\n   - Cannot be a previous password\n\nIf you're locked out of your New York State account, contact New York State IT Support at ext. 1234 or submit a ticket.\n\n**Average resolution time:** 15-30 minutes\n**Can be handled by:** Self-service portal or chatbot",
+    "tags": [
+      "access",
+      "password_reset"
+    ],
+    "metadata": {
+      "deflection_potential": "high",
+      "can_be_automated": true,
+      "estimated_resolution_time": "instant"
+    }
+  },
+  {
+    "id": "vpn_access",
+    "category": "network",
+    "subcategory": "vpn",
+    "questions": [
+      "How do I connect to VPN?",
+      "VPN not working",
+      "Can't access VPN",
+      "Remote access",
+      "Working from home"
+    ],
+    "answer": "To connect to VPN:\n\n1. Install the VPN client from the IT portal\n2. Launch the VPN application\n3. Enter your credentials:\n   - Username: Your employee ID\n   - Password: Your network password\n4. Select your connection profile (Standard or Secure)\n5. Click Connect\n\n**Troubleshooting:**\n- Ensure you're connected to internet\n- Check firewall settings\n- Verify your account is active\n- Try disconnecting and reconnecting\n\n**Average resolution time:** 30-60 minutes\n**Common issues:** Expired credentials, firewall blocking, network issues",
+    "tags": [
+      "network",
+      "vpn"
+    ],
+    "metadata": {
+      "deflection_potential": "high",
+      "can_be_automated": true,
+      "estimated_resolution_time": "instant"
+    }
+  },
+  {
+    "id": "email_access",
+    "category": "software",
+    "subcategory": "email",
+    "questions": [
+      "Email not working",
+      "Can't access email",
+      "Email login issues",
+      "Outlook not connecting",
+      "Email password"
+    ],
+    "answer": "Email Access Issues:\n\n**For Outlook:**\n1. Check your internet connection\n2. Verify your email credentials\n3. Try restarting Outlook\n4. Check if email works in web browser: https://mail.ny.gov\n\n**For Web Access:**\n- URL: https://mail.ny.gov\n- Username: Your employee ID\n- Password: Your network password\n\n**Common Issues:**\n- Expired password \u2192 Reset password\n- Account locked \u2192 Contact IT Support\n- Server issues \u2192 Check IT status page\n\n**Average resolution time:** 1-2 hours\n**Self-service:** Password reset can be done via portal",
+    "tags": [
+      "software",
+      "email"
+    ],
+    "metadata": {
+      "deflection_potential": "high",
+      "can_be_automated": true,
+      "estimated_resolution_time": "instant"
+    }
+  },
+  {
+    "id": "printer_issues",
+    "category": "hardware",
+    "subcategory": "printer",
+    "questions": [
+      "Printer not working",
+      "Can't print",
+      "Printer offline",
+      "How to add printer",
+      "Printer setup"
+    ],
+    "answer": "Printer Troubleshooting:\n\n**Quick Fixes:**\n1. Check printer is powered on and online\n2. Verify network connection (for network printers)\n3. Check for paper jams or low toner\n4. Restart the print spooler service\n5. Remove and re-add printer\n\n**Adding a Network Printer:**\n1. Go to Settings \u2192 Printers & Scanners\n2. Click \"Add Printer\"\n3. Select \"Network Printer\"\n4. Enter printer name or IP address\n5. Install drivers if prompted\n\n**Common Issues:**\n- Printer offline \u2192 Check power and network\n- Driver issues \u2192 Reinstall printer drivers\n- Paper jams \u2192 Clear paper path\n\n**Average resolution time:** 1-3 hours\n**May require:** On-site support for hardware issues",
+    "tags": [
+      "hardware",
+      "printer"
+    ],
+    "metadata": {
+      "deflection_potential": "high",
+      "can_be_automated": true,
+      "estimated_resolution_time": "instant"
+    }
+  },
+  {
+    "id": "training",
+    "category": "other",
+    "subcategory": "training",
+    "questions": [
+      "How do I get training?",
+      "Training registration",
+      "IT training courses",
+      "How to use software",
+      "Training schedule"
+    ],
+    "answer": "IT Training Resources:\n\n**Available Training:**\n- New Employee Orientation (monthly)\n- Office 365 Basics (weekly)\n- Security Awareness (quarterly)\n- Software-specific training (on-demand)\n\n**How to Register:**\n1. Visit: https://training.ny.gov/it\n2. Browse available courses\n3. Click \"Register\" for desired session\n4. You'll receive calendar invite\n\n**Self-Service Resources:**\n- Knowledge Base: https://kb.ny.gov\n- Video Tutorials: https://training.ny.gov/videos\n- User Guides: Available in IT portal\n\n**For Custom Training:**\nSubmit a ticket with \"Training Request\" category\n\n**Average response time:** 1-2 business days\n**Can be handled by:** Self-service portal or chatbot",
+    "tags": [
+      "other",
+      "training"
+    ],
+    "metadata": {
+      "deflection_potential": "high",
+      "can_be_automated": true,
+      "estimated_resolution_time": "instant"
+    }
+  },
+  {
+    "id": "documentation",
+    "category": "other",
+    "subcategory": "documentation",
+    "questions": [
+      "Where can I find documentation?",
+      "User guide",
+      "How-to documentation",
+      "IT procedures",
+      "Policy documents"
+    ],
+    "answer": "Documentation Resources:\n\n**Knowledge Base:**\n- URL: https://kb.ny.gov\n- Searchable articles and guides\n- Common procedures and FAQs\n\n**User Guides:**\n- Available in IT Portal under \"Documentation\"\n- Software-specific guides\n- Process documentation\n\n**Policy Documents:**\n- IT Policies: https://it.ny.gov/policies\n- Security Policies: https://security.ny.gov/policies\n- Acceptable Use Policy: Available in employee handbook\n\n**Requesting Documentation:**\nSubmit a ticket with \"Documentation Request\" category\n\n**Average response time:** 1-2 business days\n**Can be handled by:** Self-service portal or chatbot",
+    "tags": [
+      "other",
+      "documentation"
+    ],
+    "metadata": {
+      "deflection_potential": "high",
+      "can_be_automated": true,
+      "estimated_resolution_time": "instant"
+    }
+  },
+  {
+    "id": "general_inquiry",
+    "category": "other",
+    "subcategory": "general_inquiry",
+    "questions": [
+      "IT service desk hours",
+      "How to submit a ticket",
+      "IT support contact",
+      "What is IT support",
+      "IT services available"
+    ],
+    "answer": "IT Service Desk Information:\n\n**Hours:**\n- Monday-Friday: 7:00 AM - 6:00 PM\n- After-hours: Emergency support only\n- Holidays: Limited support\n\n**How to Submit a Ticket:**\n1. Go to: https://tickets.ny.gov\n2. Click \"Submit Ticket\"\n3. Fill out the form:\n   - Category (hardware, software, network, access, other)\n   - Description of issue\n   - Priority level\n4. Submit\n\n**Contact:**\n- Phone: (518) 555-1234\n- Email: itsupport@ny.gov\n- Portal: https://tickets.ny.gov\n\n**Services:**\n- Hardware support\n- Software installation\n- Network access\n- Account management\n- Training and documentation\n\n**Can be handled by:** Chatbot or self-service portal",
+    "tags": [
+      "other",
+      "general_inquiry"
+    ],
+    "metadata": {
+      "deflection_potential": "high",
+      "can_be_automated": true,
+      "estimated_resolution_time": "instant"
+    }
+  }
+]

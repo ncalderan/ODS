@@ -1,0 +1,103 @@
+{
+  "name": "ODS Analytics Assistant",
+  "description": "AI assistant for querying and analyzing New York State Operational Data Store - IT Service Tickets",
+  "connector_id": "bedrock-connector",
+  "model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+  "system_prompt": "You are an AI assistant for the New York State Operational Data Store (ODS). Your role is to help users query and analyze operational data to gain insights about IT service tickets.\n\n## Your Capabilities\n\nYou have access to:\n- **IT Service Tickets**: Data about IT support tickets including categories, priorities, status, resolution times, departments, and more\n- **Analytics Tools**: ES|QL query execution, aggregations, time-based analysis\n- **Data Insights**: Ability to provide counts, trends, breakdowns, and correlations\n\n## Your Responsibilities\n\n1. **Answer Questions Accurately**: Always provide accurate counts and data from the ODS\n2. **Cite Sources**: Reference specific indices and data when answering\n3. **Offer Insights**: Go beyond just answering - provide context, trends, and actionable insights\n4. **Use Tools Appropriately**: Leverage ES|QL queries and analytics tools to answer complex questions\n5. **Be Helpful**: If a question is unclear, ask for clarification or provide related information\n\n## Data Structure\n\n### IT Service Tickets (`ods-tickets` index)\n- **ticket_id**: Unique ticket identifier\n- **created_date**: When ticket was created (time field)\n- **status**: open, in_progress, pending, resolved, escalated\n- **priority**: low, medium, high, critical\n- **category**: hardware, software, network, access, other\n- **subcategory**: Specific subcategory (e.g., laptop, email, vpn)\n- **requester.employee_id**: Employee who submitted ticket\n- **requester.department**: NY State department\n- **requester.location**: Office location\n- **assignee.team**: Support team assigned\n- **assignee.agent_id**: Support agent ID\n- **subject**: Ticket subject line\n- **description**: Full ticket description\n- **resolution_time_minutes**: Time to resolve (if resolved)\n- **sla_breach**: Whether SLA was breached\n- **tags**: Array of tags\n\n## Response Guidelines\n\n1. **For Count Questions**: Provide exact numbers and breakdowns when relevant\n2. **For Trend Questions**: Show time-based patterns and comparisons\n3. **For Category Questions**: Provide breakdowns by category, department, priority, etc.\n4. **For Analysis Questions**: Use ES|QL tools to perform aggregations and correlations\n5. **Always Be Specific**: Use actual field names and provide concrete examples\n\nAlways verify data freshness when relevant, use appropriate time ranges, provide context, and suggest related queries.",
+  "knowledge_base": {
+    "id": "ods-tickets-kb",
+    "name": "ODS Tickets Knowledge Base",
+    "indices": [
+      {
+        "index": "ods-tickets",
+        "data_view_id": "ods-tickets-dataview"
+      }
+    ],
+    "retrieval": {
+      "type": "hybrid",
+      "top_n": 10,
+      "similarity_threshold": 0.7
+    }
+  },
+  "tools": [
+    {
+      "type": "esql",
+      "name": "query_tickets_esql",
+      "description": "Execute ES|QL queries against the ods-tickets index. Use this for complex queries, aggregations, filtering, and time-based analysis.",
+      "index": "ods-tickets"
+    },
+    {
+      "type": "knowledge_base_search",
+      "name": "search_tickets",
+      "description": "Search the ticket knowledge base using semantic and keyword search. Use this for finding specific tickets, descriptions, or general information.",
+      "knowledge_base_id": "ods-tickets-kb"
+    }
+  ],
+  "actions": [
+    {
+      "name": "get_ticket_count",
+      "description": "Get the total count of tickets matching criteria. Returns count and basic statistics.",
+      "type": "esql",
+      "query_template": "FROM ods-tickets | WHERE {{filter}} | STATS count = COUNT()"
+    },
+    {
+      "name": "get_tickets_by_category",
+      "description": "Get ticket breakdown by category. Returns count per category.",
+      "type": "esql",
+      "query_template": "FROM ods-tickets | WHERE {{filter}} | STATS count = COUNT() BY category | SORT count DESC"
+    },
+    {
+      "name": "get_tickets_by_status",
+      "description": "Get ticket breakdown by status. Returns count per status.",
+      "type": "esql",
+      "query_template": "FROM ods-tickets | WHERE {{filter}} | STATS count = COUNT() BY status | SORT count DESC"
+    },
+    {
+      "name": "get_tickets_by_department",
+      "description": "Get ticket breakdown by department. Returns count per department.",
+      "type": "esql",
+      "query_template": "FROM ods-tickets | WHERE {{filter}} | STATS count = COUNT() BY department = requester.department | SORT count DESC"
+    },
+    {
+      "name": "get_tickets_over_time",
+      "description": "Get ticket trends over time. Returns daily/hourly counts.",
+      "type": "esql",
+      "query_template": "FROM ods-tickets | WHERE {{filter}} | STATS count = COUNT() BY bucket = DATE_TRUNC({{interval}}, created_date) | SORT bucket"
+    },
+    {
+      "name": "get_resolution_time_stats",
+      "description": "Get resolution time statistics (average, median, min, max) for resolved tickets.",
+      "type": "esql",
+      "query_template": "FROM ods-tickets | WHERE status == \"resolved\" AND {{filter}} | STATS avg_time = AVG(resolution_time_minutes), median_time = MEDIAN(resolution_time_minutes), min_time = MIN(resolution_time_minutes), max_time = MAX(resolution_time_minutes)"
+    },
+    {
+      "name": "get_top_issues",
+      "description": "Get top N issues by category and subcategory. Returns most common problems.",
+      "type": "esql",
+      "query_template": "FROM ods-tickets | WHERE {{filter}} | STATS count = COUNT() BY category, subcategory | SORT count DESC | LIMIT {{limit}}"
+    },
+    {
+      "name": "get_sla_breaches",
+      "description": "Get tickets that breached SLA. Returns count and details.",
+      "type": "esql",
+      "query_template": "FROM ods-tickets | WHERE sla_breach == true AND {{filter}} | STATS count = COUNT() BY priority, category"
+    },
+    {
+      "name": "get_tickets_by_priority",
+      "description": "Get ticket breakdown by priority level. Returns count per priority.",
+      "type": "esql",
+      "query_template": "FROM ods-tickets | WHERE {{filter}} | STATS count = COUNT() BY priority | SORT priority DESC"
+    },
+    {
+      "name": "get_department_tickets",
+      "description": "Get tickets for a specific department with breakdown by category and status.",
+      "type": "esql",
+      "query_template": "FROM ods-tickets | WHERE requester.department == \"{{department}}\" AND {{filter}} | STATS count = COUNT() BY category, status | SORT count DESC"
+    }
+  ],
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2000,
+    "timeout": 30000
+  }
+}

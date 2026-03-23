@@ -1,0 +1,116 @@
+name: "Send Email - Password Reset Instructions"
+description: "Sends password reset instructions via email using Elastic Workflows"
+tags: ["email", "notification", "password-reset", "ods-demo"]
+
+triggers:
+  - type: manual
+
+inputs:
+  - name: email
+    type: string
+    required: true
+    description: "Recipient email address"
+  - name: subject
+    type: string
+    required: true
+    default: "ODS Demo - Password Reset Information"
+    description: "Email subject line"
+  - name: body
+    type: string
+    required: false
+    description: "Email body content (optional)"
+
+steps:
+  - name: "send_email"
+    type: "http"
+    with:
+      url: "{{ consts.smtp_api_url }}"
+      method: "POST"
+      headers:
+        Authorization: "Bearer {{ consts.smtp_api_key }}"
+        Content-Type: "application/json"
+      body:
+        personalizations:
+          - to:
+              - email: "{{ inputs.email }}"
+        from:
+          email: "{{ consts.from_email }}"
+          name: "New York State ODS Demo"
+        subject: "{{ inputs.subject }}"
+        content:
+          - type: "text/html"
+            value: |
+              <html>
+                <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                  <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+                    <h2 style="color: #0B64DD;">New York State ODS Demo</h2>
+                    <p>Hello,</p>
+                    <p>Thank you for your interest in the New York State ODS Demo.</p>
+                    
+                    <h3 style="color: #0B64DD; margin-top: 30px;">Password Reset Instructions</h3>
+                    <p>Here's how to reset your <strong>New York State</strong> password:</p>
+                    
+                    <ol style="margin-left: 20px;">
+                      <li>Go to the <strong>New York State</strong> password reset portal: 
+                          <a href="https://password.ny.gov/reset" style="color: #0B64DD;">https://password.ny.gov/reset</a>
+                      </li>
+                      <li>Enter your <strong>New York State</strong> employee ID or email address (ending in @ny.gov)</li>
+                      <li>Follow the verification steps (email or phone)</li>
+                      <li>Create a new password following <strong>New York State</strong> requirements:
+                        <ul style="margin-top: 10px;">
+                          <li>At least 12 characters</li>
+                          <li>Mix of uppercase, lowercase, numbers, and special characters</li>
+                          <li>Cannot be a previous password</li>
+                        </ul>
+                      </li>
+                    </ol>
+                    
+                    <p style="margin-top: 30px;">
+                      If you're locked out of your <strong>New York State</strong> account, contact 
+                      <strong>New York State IT Support</strong> at ext. 1234 or submit a ticket.
+                    </p>
+                    
+                    <hr style="border: none; border-top: 1px solid #ddd; margin: 30px 0;">
+                    
+                    <p style="color: #666; font-size: 12px;">
+                      This is an automated message from the ODS Demo system.<br>
+                      Best regards,<br>
+                      ODS Demo Team
+                    </p>
+                  </div>
+                </body>
+              </html>
+          - type: "text/plain"
+            value: |
+              New York State ODS Demo
+              
+              Thank you for your interest in the New York State ODS Demo.
+              
+              Password Reset Instructions:
+              
+              1. Go to the New York State password reset portal: https://password.ny.gov/reset
+              2. Enter your New York State employee ID or email address (ending in @ny.gov)
+              3. Follow the verification steps (email or phone)
+              4. Create a new password following New York State requirements:
+                 - At least 12 characters
+                 - Mix of uppercase, lowercase, numbers, and special characters
+                 - Cannot be a previous password
+              
+              If you're locked out of your New York State account, contact New York State IT Support at ext. 1234 or submit a ticket.
+              
+              Best regards,
+              ODS Demo Team
+      retry:
+        count: 3
+        interval: "5s"
+    on_failure:
+      - name: "log_error"
+        type: "log"
+        with:
+          level: "error"
+          message: "Failed to send email to {{ inputs.email }}: {{ steps.send_email.error }}"
+
+consts:
+  smtp_api_url: "https://api.sendgrid.com/v3/mail/send"
+  smtp_api_key: "YOUR_SENDGRID_API_KEY"
+  from_email: "noreply@ny.gov"

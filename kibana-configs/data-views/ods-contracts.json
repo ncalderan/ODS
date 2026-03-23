@@ -1,0 +1,12 @@
+{
+  "id": "ods-contracts-dataview",
+  "name": "ODS Contracts",
+  "title": "ods-contracts",
+  "timeFieldName": "approval_date",
+  "sourceFilters": [],
+  "fieldFormats": {},
+  "runtimeFieldMap": {},
+  "fieldAttrs": {},
+  "allowNoIndex": false,
+  "namespaces": ["default"]
+}

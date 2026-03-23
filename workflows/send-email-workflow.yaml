@@ -1,0 +1,58 @@
+name: "Send Email - Password Reset Instructions"
+description: "Sends password reset instructions via email using Elastic Cloud SMTP"
+enabled: true
+tags: ["email", "notification", "password-reset", "ods-demo"]
+
+triggers:
+  - type: manual
+
+inputs:
+  - name: email
+    type: string
+    required: true
+    description: "Recipient email address"
+  - name: subject
+    type: string
+    required: true
+    default: "ODS Demo - Password Reset Information"
+    description: "Email subject line"
+  - name: body
+    type: string
+    required: false
+    description: "Email body content (optional, defaults to password reset instructions)"
+
+steps:
+  - name: "send_email"
+    type: "email"
+    connector-id: "Elastic-Cloud-SMTP"
+    with:
+      to:
+        - "{{ inputs.email }}"
+      subject: "{{ inputs.subject }}"
+      message: |
+        # New York State ODS Demo
+        
+        Hello,
+        
+        Thank you for your interest in the New York State ODS Demo.
+        
+        ## Password Reset Instructions
+        
+        Here's how to reset your **New York State** password:
+        
+        1. Go to the **New York State** password reset portal: https://password.ny.gov/reset
+        2. Enter your **New York State** employee ID or email address (ending in @ny.gov)
+        3. Follow the verification steps (email or phone)
+        4. Create a new password following **New York State** requirements:
+           - At least 12 characters
+           - Mix of uppercase, lowercase, numbers, and special characters
+           - Cannot be a previous password
+        
+        If you're locked out of your **New York State** account, contact **New York State IT Support** at ext. 1234 or submit a ticket.
+        
+        ---
+        
+        This is an automated message from the ODS Demo system.
+        
+        Best regards,
+        ODS Demo Team

@@ -1,0 +1,16 @@
+---
+description: Meeting workflow assistance—transcripts, action items, daily briefings
+globs: workflows/meeting-notes/**/*, workflows/action-items/**/*, workflows/briefings/**/*, workflows/scoping/**/*
+alwaysApply: false
+---
+
+# Meeting Workflows
+
+When working with meeting notes, action items, or briefings:
+
+- **Meeting notes** live in `workflows/meeting-notes/` — use the template in the day-to-day-workflows skill
+- **Action items** are consolidated in `workflows/action-items/action-items.md` — append new items, preserve table format
+- **Briefings** go in `workflows/briefings/` — format for easy copy-paste to Slack
+- **Scoping** lives in `workflows/scoping/` — deduplicate when adding
+
+When the user pastes a transcript, offer to: summarize, extract action items, and save to the appropriate files.

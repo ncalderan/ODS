@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "elastic-docs": {
+      "url": "https://www.elastic.co/docs/_mcp/"
+    },
+    "serena": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oraios/serena",
+        "serena",
+        "start-mcp-server",
+        "--context",
+        "ide",
+        "--project",
+        "/Users/nicholascalderan/Labs/ODS"
+      ]
+    }
+  }
+}
